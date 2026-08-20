@@ -30,4 +30,4 @@ jobs:
         uses: actions/artifacts@v4
         with:
           name: hello-world-faps
-          path: ${{ steps:build-app.outputs.fap-artifacts }}
+          path: ${{ steps.build-app.outputs.fap-artifacts }}
