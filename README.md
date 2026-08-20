@@ -1,3 +1,5 @@
+[![Build Flipper Zero App](https://github.com/Eggertron/Hello_Flipper_Zero/actions/workflows/build.yaml/badge.svg)](https://github.com/Eggertron/Hello_Flipper_Zero/actions/workflows/build.yaml)
+
 # Flipper Zero: Hello World App
 
 A minimalist external application (FAP) example for the **Flipper Zero**. This project displays a basic "Hello, World!" message on the device's monochrome screen and safely handles user exit via the Back button.
