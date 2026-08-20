@@ -9,24 +9,28 @@ on:
 
 jobs:
   build-fap:
-    name: Build .fap Package
+    name: Build .fap (${{ matrix.channel }})
     runs-on: ubuntu-latest
+    strategy:
+      # Creates independent jobs running concurrently for each valid channel
+      matrix:
+        channel: [release, rc, dev]
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # FIXED: Changed from @v1 to @v0.1 to match existing tags
       - name: Build with uFBT
         uses: flipperdevices/flipperzero-ufbt-action@v0.1
         id: build-app
         with:
-          sdk-channel: all 
+          # Reads the current channel from the matrix strategy above
+          sdk-channel: ${{ matrix.channel }}
 
-      # FIXED: Changed repository name from 'actions/artifacts' to 'actions/upload-artifact@v4'
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: hello-world-faps
+          # Dynamically names the zip file so artifacts don't overwrite each other
+          name: hello-world-fap-${{ matrix.channel }}
           path: ${{ steps.build-app.outputs.fap-artifacts }}
           
