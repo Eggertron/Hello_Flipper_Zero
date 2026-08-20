@@ -5,7 +5,7 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-  workflow_dispatch: # Allows you to trigger the build manually from GitHub
+  workflow_dispatch:
 
 jobs:
   build-fap:
@@ -13,21 +13,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Clone your hello world repository
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Use the official Flipper action to build the application
+      # FIXED: Changed from @v1 to @v0.1 to match existing tags
       - name: Build with uFBT
-        uses: flipperdevices/flipperzero-ufbt-action@v1
+        uses: flipperdevices/flipperzero-ufbt-action@v0.1
         id: build-app
         with:
-          # Automatically builds for multiple SDK channels (release, rc, dev)
           sdk-channel: all 
 
-      # Step 3: Gather the compiled .fap binaries and upload them as artifacts
+      # FIXED: Changed repository name from 'actions/artifacts' to 'actions/upload-artifact@v4'
       - name: Upload Build Artifacts
-        uses: actions/artifacts@v4
+        uses: actions/upload-artifact@v4
         with:
           name: hello-world-faps
           path: ${{ steps.build-app.outputs.fap-artifacts }}
+          
