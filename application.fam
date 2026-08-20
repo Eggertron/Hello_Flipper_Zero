@@ -1,0 +1,11 @@
+App(
+    appid="hello_world",
+    name="Hello World",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="hello_world_app",
+    stack_size=1 * 1024,
+    requires=["gui"],
+    order=20,
+    fap_category="Examples",
+    fap_icon="hello_world.png", # Optional 10x10 px icon path
+)
